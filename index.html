@@ -68,6 +68,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 16px;
         }
 
         .logo-text {
@@ -85,8 +86,11 @@
             color: var(--green-dark);
         }
 
+        /* Con 7 schede il menu va a capo invece di uscire dallo schermo */
         .nav-tabs {
             display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
             gap: 10px;
         }
 
@@ -102,7 +106,8 @@
             display: block;
         }
 
-        .nav-tabs a:hover {
+        .nav-tabs a:hover,
+        .nav-tabs a.active {
             background-color: var(--green-light);
         }
 
@@ -133,7 +138,7 @@
 
         /* --- Contenuto Centrale --- */
         .content-section {
-            padding: 10px 0 20px; /* Ridotto un po' il padding sotto */
+            padding: 10px 0 20px;
         }
         
         .content-container {
@@ -209,7 +214,7 @@
             box-shadow: 2px 2px 0px var(--green-light);
         }
 
-        /* --- Nuova Sezione: Community & Admin --- */
+        /* --- Sezione: Community & Admin --- */
         .action-section {
             padding: 50px 0;
         }
@@ -269,7 +274,7 @@
             box-shadow: 0 4px 10px rgba(0,0,0,0.1);
         }
 
-        /* --- Nuova Sezione: Cortis Day Projects --- */
+        /* --- Sezione: Cortis Day Projects --- */
         .cortis-day-section {
             background-color: var(--green-dark);
             padding: 60px 0;
@@ -296,7 +301,7 @@
 
         .cd-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 25px;
         }
 
@@ -412,6 +417,7 @@
             .nav-tabs {
                 display: none; 
                 flex-direction: column;
+                flex-wrap: nowrap;
                 width: 100%;
                 position: absolute;
                 top: 100%; 
@@ -423,7 +429,8 @@
                 gap: 0;
             }
 
-            .nav-tabs.active { display: flex; }
+            /* Il menu aperto usa "open" (prima "active" si confondeva con la scheda attiva) */
+            .nav-tabs.open { display: flex; }
 
             .nav-tabs a {
                 border: none;
@@ -433,7 +440,7 @@
                 text-align: center;
                 font-size: 1rem;
             }
-            .nav-tabs a:last-child { border-bottom: none; }
+            .nav-tabs li:last-child a { border-bottom: none; }
 
             .info-block h2 { font-size: 2.2rem; }
             .hero-section img { box-shadow: 5px 5px 0px var(--green-light); }
@@ -467,19 +474,20 @@
                 <span class="logo-text">Cortis Italia Online</span>
             </a>
             
-            <div class="hamburger" id="hamburger-menu">
+            <div class="hamburger" id="hamburger-menu" role="button" tabindex="0" aria-label="Apri il menu">
                 &#9776; 
             </div>
             
             <nav>
                 <ul class="nav-tabs" id="nav-menu">
-                    <!-- Nessuna scheda "active" per far capire che questa è la Home! -->
+                    <!-- Nella Home nessuna scheda è "active". Nelle altre pagine metti class="active" sulla scheda corrente -->
                     <li><a href="introduzione.html">INTRODUZIONE</a></li>
                     <li><a href="musica.html">MUSICA</a></li>
                     <li><a href="calendario.html">CALENDARIO</a></li>
                     <li><a href="guida.html">GUIDA</a></li>
-                    <li><a href="video.html" class="active">CONTENT</a></li>
+                    <li><a href="video.html">CONTENT</a></li>
                     <li><a href="shop.html">DOVE ACQUISTARE</a></li>
+                    <li><a href="albero.html">ALBERO</a></li>
                 </ul>
             </nav>
         </div>
@@ -512,14 +520,14 @@
         <div class="container">
             <h2 class="social-title">I NOSTRI SOCIAL</h2>
             <div class="social-container">
-                <a href="https://www.instagram.com/cortisitalia/" target="_blank" class="social-button">instagram</a>
-                <a href="https://x.com/cortisitalia?s=11" target="_blank" class="social-button">twitter</a>
-                <a href="https://www.tiktok.com/@cortisitalia?_r=1&_t=ZN-994reCU2guE" target="_blank" class="social-button">tiktok</a>
+                <a href="https://www.instagram.com/cortisitalia/" target="_blank" rel="noopener noreferrer" class="social-button">instagram</a>
+                <a href="https://x.com/cortisitalia?s=11" target="_blank" rel="noopener noreferrer" class="social-button">twitter</a>
+                <a href="https://www.tiktok.com/@cortisitalia?_r=1&_t=ZN-994reCU2guE" target="_blank" rel="noopener noreferrer" class="social-button">tiktok</a>
             </div>
         </div>
     </section>
 
-    <!-- Nuova Sezione: Community & Team -->
+    <!-- Sezione: Community & Team -->
     <section class="action-section">
         <div class="container action-grid">
             
@@ -527,23 +535,23 @@
             <div class="action-card">
                 <h3>LA NOSTRA COMMUNITY</h3>
                 <p>Vuoi conoscere altre Coer italiane, commentare i comeback in diretta e scleri di gruppo notturni? Il nostro gruppo WhatsApp è il posto perfetto per te. Ti aspettiamo a braccia aperte!</p>
-                <a href="https://chat.whatsapp.com/EaIgGaZv5N2EYMlwPUY2a7" target="_blank" class="btn-action">ENTRA NEL GRUPPO 💬</a>
+                <a href="https://chat.whatsapp.com/EaIgGaZv5N2EYMlwPUY2a7" target="_blank" rel="noopener noreferrer" class="btn-action">ENTRA NEL GRUPPO 💬</a>
             </div>
 
             <!-- Cerca Admin -->
             <div class="action-card">
                 <h3>LAVORA CON NOI</h3>
                 <p>We Want You! 👑 Vuoi aiutarci a supportare attivamente i Cortis? Stiamo cercando nuove admin. Se hai passione, creatività e voglia di metterti in gioco nel dietro le quinte, compila il modulo!</p>
-                <a href="https://docs.google.com/forms/d/e/1FAIpQLSctR603txOGNBX2T9QRNEKMCNQ9_UbdEEEXLo6yGUfsiP38Ow/viewform?usp=header" target="_blank" class="btn-action">COMPILA IL MODULO 📝</a>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSctR603txOGNBX2T9QRNEKMCNQ9_UbdEEEXLo6yGUfsiP38Ow/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="btn-action">COMPILA IL MODULO 📝</a>
             </div>
 
         </div>
     </section>
 
-    <!-- Nuova Sezione: CORTIS DAY -->
+    <!-- Sezione: CORTIS DAY -->
     <section class="cortis-day-section">
         <div class="container">
-            <h2 class="cd-title">CORTIS DAY PROJETCS</h2>
+            <h2 class="cd-title">CORTIS DAY PROJECTS</h2>
             <p class="cd-subtitle">Per celebrare il primo anno dal debutto, abbiamo creato questi progetti speciali per voi!</p>
             
             <div class="cd-grid">
@@ -552,21 +560,28 @@
                 <div class="cd-card">
                     <h4>CHE MEMBRO DEI CORTIS SEI?</h4>
                     <p>Mettiti alla prova con il nostro test della personalità ufficiale. Scopri quale dei cinque ragazzi ti somiglia di più!</p>
-                    <a href="https://cortisitaliaquiz.netlify.app/" target="_blank" class="btn-cd">Fai il Quiz</a>
+                    <a href="https://cortisitaliaquiz.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn-cd">Fai il Quiz</a>
                 </div>
 
                 <!-- Profiling -->
                 <div class="cd-card">
                     <h4>I CORTIS ITALIANI</h4>
                     <p>E se i ragazzi fossero nati in Italia? Abbiamo profilato le loro vibe regionali in un file tutto da ridere.</p>
-                    <a href="https://profilingitabycortisita.netlify.app/" target="_blank" class="btn-cd">Scopri i profili</a>
+                    <a href="https://profilingitabycortisita.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn-cd">Scopri i profili</a>
                 </div>
 
                 <!-- Playlist -->
                 <div class="cd-card">
                     <h4>PLAYLIST DEDICATE</h4>
                     <p>Ascolta le compilation fatte su misura per rappresentare l'estetica e i gusti di ogni singolo membro del gruppo.</p>
-                    <a href="https://cortisitaliaplaylists.netlify.app/" target="_blank" class="btn-cd">Ascolta Ora</a>
+                    <a href="https://cortisitaliaplaylists.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn-cd">Ascolta Ora</a>
+                </div>
+
+                <!-- Albero dei messaggi -->
+                <div class="cd-card">
+                    <h4>L'ALBERO DEI MESSAGGI</h4>
+                    <p>Lascia un messaggio anonimo: diventerà una decorazione del nostro albero di Natale. Tocca le decorazioni per leggere i messaggi degli altri Coer!</p>
+                    <a href="albero.html" class="btn-cd">Decora l'albero</a>
                 </div>
 
             </div>
@@ -587,9 +602,10 @@
                     <h3>contatti</h3>
                     <p>cortisitalia@gmail.com</p>
                 </div>
-               <div class="footer-column about-col">
-    <h3><a href="chisiamo.html">chi siamo</a></h3>
-</div>
+
+                <div class="footer-column about-col">
+                    <h3><a href="chisiamo.html">chi siamo</a></h3>
+                </div>
                 
                 <div class="footer-column legal-col">
                     <p>Diritti riservati</p>
@@ -606,8 +622,16 @@
         const hamburger = document.getElementById('hamburger-menu');
         const navMenu = document.getElementById('nav-menu');
 
-        hamburger.addEventListener('click', () => {
-            navMenu.classList.toggle('active');
+        function toggleMenu() {
+            navMenu.classList.toggle('open');
+        }
+
+        hamburger.addEventListener('click', toggleMenu);
+        hamburger.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                toggleMenu();
+            }
         });
     </script>
 
